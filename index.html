@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToyLand - Loja de Brinquedos</title>
+
+<!-- Google Fonts e Font Awesome -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+body {background:#fdfdfd; color:#333; line-height:1.6; overflow-x:hidden;}
+
+/* Header */
+header {background: linear-gradient(90deg,#00b4d8,#0077b6); padding:15px; position:sticky; top:0; z-index:1000; box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+nav {display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:auto; flex-wrap:wrap;}
+.logo {color:#fff; font-size:1.7rem; font-weight:700;}
+.menu {list-style:none; display:flex; gap:20px; flex-wrap:wrap;}
+.menu a {color:#fff; text-decoration:none; font-weight:600; transition:.3s;}
+.menu a:hover {color:#ffc107;}
+
+/* Hero */
+.hero {background:url("https://source.unsplash.com/1600x600/?toys,children") center/cover no-repeat; text-align:center; padding:120px 20px; color:rgb(0, 0, 0); text-shadow:2px 2px 6px rgba(0,0,0,.7); animation:fadeIn 1.5s ease-in-out;}
+.hero h1 {font-size:3.2rem; margin-bottom:15px; animation:slideUp 1.5s ease;}
+.hero p {font-size:1.3rem; margin-bottom:20px;}
+.btn {background:#ffc107; color:#000; padding:12px 25px; border-radius:6px; text-decoration:none; font-weight:bold; transition:.3s; cursor:pointer;}
+.btn:hover {background:#e0a800;}
+
+/* Sections */
+section {padding:60px 20px; max-width:1200px; margin:auto;}
+h2 {text-align:center; margin-bottom:30px; color:#0077b6;}
+
+/* Slider */
+.slider-container {overflow-x:auto; display:flex; gap:20px; scroll-behavior:smooth; padding-bottom:10px;}
+.slider-container::-webkit-scrollbar {height:10px;}
+.slider-container::-webkit-scrollbar-thumb {background:#0077b6; border-radius:10px;}
+.card {background:#fff; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); width:280px; padding:15px; text-align:center; transition:.3s; position:relative; flex-shrink:0;}
+.card:hover {transform: translateY(-8px); box-shadow:0 6px 15px rgba(0,0,0,0.15);}
+.card img {width:100%; border-radius:10px; margin-bottom:10px;}
+.card h3 {margin:10px 0;}
+.price {font-size:1.2rem; color:#06d6a0; font-weight:700;}
+.card button {background:#0077b6; color:white; padding:10px 15px; border:none; border-radius:6px; cursor:pointer; font-weight:bold; transition:.3s; margin-top:10px;}
+.card button:hover {background:#005f8f;}
+.sale-badge {position:absolute; top:10px; left:10px; background:#ff4d6d; color:#fff; padding:5px 10px; font-weight:bold; border-radius:6px; animation:blink 1s infinite;}
+@keyframes blink {0%,100%{opacity:1;}50%{opacity:0.5;}}
+
+/* Form */
+form {display:flex; flex-direction:column; gap:15px; max-width:500px; margin:auto;}
+input,textarea {padding:12px; border:1px solid #ccc; border-radius:6px;}
+button[type=submit] {background:#0077b6; color:white; padding:12px; border:none; border-radius:6px; cursor:pointer; font-weight:bold;}
+button[type=submit]:hover {background:#005f8f;}
+
+/* Carrinho flutuante */
+#carrinho-flutuante {position:fixed; bottom:20px; right:20px; background:#fff; padding:20px; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.2); max-width:320px; z-index:100;}
+#carrinho-flutuante h3 {margin-bottom:10px;}
+#lista-carrinho {list-style:none; padding:0; margin-bottom:10px;}
+#lista-carrinho li {display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ccc; padding:5px 0;}
+#lista-carrinho li button {background:#dc3545; color:#fff; border:none; padding:5px 6px; border-radius:4px; cursor:pointer; font-size:0.9rem;}
+#total-flutuante {font-weight:bold; color:#28a745; text-align:right;}
+
+/* WhatsApp flutuante */
+#whatsapp-btn {position:fixed; bottom:20px; left:20px; background:#25d366; color:#fff; padding:15px; border-radius:50%; box-shadow:0 4px 10px rgba(0,0,0,0.2); font-size:1.5rem; cursor:pointer; z-index:100; display:flex; align-items:center; justify-content:center;}
+
+/* Footer */
+footer {background:#0077b6; color:#fff; text-align:center; padding:30px 20px;}
+footer a {color:#ffc107; text-decoration:none; margin:0 10px;}
+footer a:hover {color:#fff;}
+
+/* Animations */
+@keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+@keyframes slideUp {from{transform:translateY(40px); opacity:0;} to{transform:translateY(0); opacity:1;}}
+
+/* Responsividade */
+@media(max-width:768px) {.slider-container {flex-direction:row;}}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <nav>
+    <div class="logo">ToyLand 🎈</div>
+    <ul class="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#promocoes">Promoções</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <h1>Bem-vindo à ToyLand 🎁</h1>
+  <p>Os melhores brinquedos para alegrar e educar!</p>
+  <a href="#produtos" class="btn">Ver Brinquedos</a>
+</section>
+
+<!-- Produtos -->
+<section id="produtos">
+<h2>Produtos em Destaque</h2>
+<div class="slider-container">
+  <div class="card">
+    <span class="sale-badge">Promoção!</span>
+    <img src="img/bloco.webp" alt="Blocos de montar">
+    <h3>Blocos Criativos</h3>
+    <p>Monte e aprenda brincando!</p>
+    <p class="price" data-preco="89.90">R$ 89,90</p>
+    <button onclick="adicionarCarrinho('Blocos Criativos', 89.90)">Adicionar ao carrinho</button>
+  </div>
+  <div class="card">
+    <span class="sale-badge">Promoção!</span>
+    <img src="img/carrinho.webp" alt="Carrinho">
+    <h3>Carrinho Turbo</h3>
+    <p>Velocidade e diversão garantida!</p>
+    <p class="price" data-preco="59.90">R$ 59,90</p>
+    <button onclick="adicionarCarrinho('Carrinho Turbo', 59.90)">Adicionar ao carrinho</button>
+  </div>
+  <div class="card">
+    <img src="img/boneca.jpg" alt="Boneca">
+    <h3>Boneca Encantada</h3>
+    <p>Carinho e magia em um brinquedo único.</p>
+    <p class="price" data-preco="99.90">R$ 99,90</p>
+    <button onclick="adicionarCarrinho('Boneca Encantada', 99.90)">Adicionar ao carrinho</button>
+  </div>
+</div>
+</section>
+
+<!-- Sobre -->
+<section id="sobre">
+<h2>Sobre Nós</h2>
+<p>A ToyLand nasceu com o sonho de levar alegria e aprendizado para crianças de todas as idades. Trabalhamos com produtos de qualidade, educativos e divertidos.</p>
+</section>
+
+<!-- Promoções -->
+<section id="promocoes">
+<h2>Promoções da Semana</h2>
+<div class="slider-container">
+  <div class="card">
+    <span class="sale-badge">-20%</span>
+    <img src="img/quebra-cabeca-montando-o-alfabeto-brincadeira-de-crianca-652d96758c109.png" alt="Quebra-cabeça">
+    <h3>Quebra-cabeça</h3>
+    <p>Desconto especial para estimular a mente!</p>
+    <p class="price" data-preco="29.90">R$ 29,90</p>
+    <button onclick="adicionarCarrinho('Quebra-cabeça',29.90)">Adicionar ao carrinho</button>
+  </div>
+  <div class="card">
+    <span class="sale-badge">-15%</span>
+    <img src="img/ursinho.jpg" alt="Ursinho de Pelúcia">
+    <h3>Ursinho Carinhoso</h3>
+    <p>Amor e fofura em cada abraço!</p>
+    <p class="price" data-preco="49.90">R$ 49,90</p>
+    <button onclick="adicionarCarrinho('Ursinho Carinhoso',49.90)">Adicionar ao carrinho</button>
+  </div>
+</div>
+</section>
+
+<!-- Contato -->
+<section id="contato">
+<h2>Fale Conosco</h2>
+<form onsubmit="enviarWhatsApp(event)">
+  <input type="text" id="nome" placeholder="Seu Nome" required>
+  <input type="email" id="email" placeholder="Seu E-mail" required>
+  <textarea id="mensagem" rows="5" placeholder="Sua Mensagem"></textarea>
+  <button type="submit">Enviar via WhatsApp</button>
+</form>
+</section>
+
+<!-- Carrinho Flutuante -->
+<div id="carrinho-flutuante">
+<h3>🛒 Carrinho</h3>
+<ul id="lista-carrinho"></ul>
+<p id="total-flutuante">Total: R$ 0,00</p>
+</div>
+
+<!-- WhatsApp Flutuante -->
+<div id="whatsapp-btn" onclick="abrirWhatsApp()">
+  <i class="fab fa-whatsapp"></i>
+</div>
+
+<!-- Footer -->
+<footer>
+<p>&copy; 2025 ToyLand - Todos os direitos reservados.</p>
+<div>
+<a href="#"><i class="fab fa-facebook"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+</div>
+</footer>
+
+<script>
+let carrinho = [];
+
+function adicionarCarrinho(produto, preco) {
+  const existe = carrinho.find(item=>item.produto===produto);
+  if(existe){existe.quantidade++;} else {carrinho.push({produto, preco, quantidade:1});}
+  atualizarCarrinho();
+}
+
+function removerCarrinho(produto) {
+  carrinho = carrinho.filter(item=>item.produto!==produto);
+  atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+  const lista = document.getElementById("lista-carrinho");
+  lista.innerHTML="";
+  let total=0;
+  carrinho.forEach(item=>{
+    total+=item.preco*item.quantidade;
+    const li=document.createElement("li");
+    li.innerHTML=`${item.produto} x${item.quantidade} - R$ ${(item.preco*item.quantidade).toFixed(2)}
+                  <button onclick="removerCarrinho('${item.produto}')"><i class="fas fa-trash"></i></button>`;
+    lista.appendChild(li);
+  });
+  document.getElementById("total-flutuante").textContent="Total: R$ "+total.toFixed(2);
+}
+
+function enviarWhatsApp(event){
+  event.preventDefault();
+  const nome=document.getElementById("nome").value;
+  const email=document.getElementById("email").value;
+  const msg=document.getElementById("mensagem").value;
+  const numero="5521990380751"; // seu WhatsApp
+  const texto=`Olá, meu nome é ${nome} (%0AEmail: ${email})%0AMensagem: ${msg}`;
+  window.open(`https://w.app/e1tnjz?text=${texto}`,'_blank');
+}
+
+function abrirWhatsApp() {
+  const numero="5521990380751"; // seu WhatsApp
+  window.openhttps//wa.me/{5521990380751}`,'_blank');
+}
+</script>
+
+</body>
+</html>
